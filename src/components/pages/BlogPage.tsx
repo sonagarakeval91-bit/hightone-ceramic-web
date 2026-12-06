@@ -281,17 +281,17 @@ export const BlogPage: React.FC<BlogPageProps> = ({
       .slice(0, 3);
 
     return (
-      <article className="bg-[#f7f9fb] pb-20">
+      <article className="bg-[#F6F5F2] pb-20">
         {/* Reading Progress Hairline */}
-        <div className="sticky top-18 z-30 h-[2px] w-full bg-slate-200/70">
+        <div className="sticky top-16 sm:top-18 z-30 h-[2px] w-full bg-[#E6E4DF]">
           <div
-            className="h-full bg-[#0F2E52] transition-[width] duration-75"
+            className="h-full bg-[#0B192C] transition-[width] duration-75"
             style={{ width: `${scrollProgress}%` }}
           />
         </div>
 
         {/* Editorial Article Masthead */}
-        <header className="bg-white border-b border-[#e2e8f0]">
+        <header className="bg-white border-b border-[#E6E4DF]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-12 lg:pb-12">
             {/* Breadcrumb Trail */}
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#515f74] mb-6">
@@ -617,21 +617,21 @@ export const BlogPage: React.FC<BlogPageProps> = ({
               )}
 
               {/* Focused B2B Conversion Card */}
-              <div className="bg-[#0F2E52] text-white rounded-[4px] p-6 space-y-4">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-300">
+              <div className="bg-[#0B192C] text-white rounded-[2px] p-6 space-y-4">
+                <div className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#D4B499]">
                   Thangadh Factory Direct
                 </div>
-                <h2 className="font-display text-lg font-bold leading-snug [text-wrap:balance]">
+                <h2 className="font-display text-lg font-light leading-snug [text-wrap:balance]">
                   Planning a Dealership Stock Mix or Builder Project?
                 </h2>
-                <p className="text-xs text-slate-200 leading-relaxed">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   Get direct ex-factory pricing, mixed-category full-truckload loading plans, and CAD rough-in drawings from our Thangadh sales desk.
                 </p>
                 <div className="pt-1 flex flex-col gap-2">
                   <button
                     type="button"
                     onClick={() => onOpenQuote(`B2B Quote — ${activePost.category}`)}
-                    className="w-full bg-white hover:bg-slate-100 text-[#0F2E52] text-xs font-bold py-2.5 px-4 rounded-[3px] transition-colors cursor-pointer"
+                    className="w-full bg-white hover:bg-[#F6F5F2] text-[#0B192C] text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded-[2px] transition-colors cursor-pointer"
                   >
                     Request Wholesale Quote
                   </button>
@@ -641,7 +641,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                       e.preventDefault();
                       onNavigate('b2b');
                     }}
-                    className="w-full text-center text-xs font-semibold text-slate-200 hover:text-white py-2 border border-white/25 hover:border-white/50 rounded-[3px] transition-colors"
+                    className="w-full text-center text-xs font-medium text-slate-200 hover:text-white py-2 border border-white/25 hover:border-white/50 rounded-[2px] transition-colors"
                   >
                     Explore Dealer Portal
                   </a>
@@ -750,25 +750,25 @@ export const BlogPage: React.FC<BlogPageProps> = ({
     : filteredPosts;
 
   return (
-    <div className="bg-[#f7f9fb] pb-20">
+    <div className="bg-[#F6F5F2] pb-20">
       {/* Compact Editorial Masthead */}
-      <section className="bg-white border-b border-[#e2e8f0]">
+      <section className="bg-white border-b border-[#E6E4DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 lg:pt-14 lg:pb-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#515f74]">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#8B5E3C]">
                 Hightone Ceramic Engineering &amp; B2B Journal
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#0F2E52] leading-[1.12] [text-wrap:balance]">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-light tracking-tight text-[#0B192C] leading-[1.12] [text-wrap:balance]">
                 Sanitaryware Technical Guides &amp; Factory Insights
               </h1>
-              <p className="text-sm sm:text-base text-[#515f74] leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-[#525A65] leading-relaxed max-w-2xl">
                 Practical plumbing rough-in standards, 1200°C ceramic vitrification checks, and direct Thangadh dealership playbooks written for builders, architects, and wholesale partners.
               </p>
             </div>
 
-            <div className="text-xs text-[#515f74] tabular-nums lg:text-right shrink-0">
-              <div className="font-semibold text-[#0F2E52]">{publishedPosts.length} Published Guides</div>
+            <div className="text-xs text-[#525A65] tabular-nums lg:text-right shrink-0">
+              <div className="font-semibold text-[#0B192C]">{publishedPosts.length} Published Guides</div>
               <div>Updated from Thangadh, Gujarat</div>
             </div>
           </div>

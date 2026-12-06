@@ -50,8 +50,8 @@ export const FloatingWhatsApp: React.FC = () => {
       className={`fixed ${
         hasOrderTray
           ? 'bottom-24 sm:bottom-28 md:bottom-28'
-          : 'bottom-6 right-5 sm:bottom-8 sm:right-6 md:bottom-10 md:right-8'
-      } right-5 sm:right-6 md:right-8 z-40 flex items-center space-x-2.5 select-none pointer-events-auto transition-all duration-300 ease-in-out`}
+          : 'bottom-4 right-4 sm:bottom-8 sm:right-6 md:bottom-10 md:right-8'
+      } right-4 sm:right-6 md:right-8 z-40 flex items-center space-x-2.5 select-none pointer-events-auto transition-all duration-300 ease-in-out`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -69,14 +69,14 @@ export const FloatingWhatsApp: React.FC = () => {
         </a>
       )}
 
-      {/* Main WhatsApp Floating Action Button: Precise circular 56px / 60px badge */}
+      {/* Main WhatsApp Floating Action Button: Precise circular 48px mobile / 56px+ desktop badge */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleWhatsAppClick}
         aria-label={`Quick Chat on WhatsApp (${displayPhone})`}
-        className="relative flex items-center justify-center w-14 h-14 sm:w-14 sm:h-14 md:w-15 md:h-15 rounded-full bg-[#25D366] hover:bg-[#20bd5a] active:scale-95 text-white shadow-xl shadow-emerald-900/25 transition-all duration-200 border-2 border-white focus:outline-none focus:ring-4 focus:ring-emerald-300 shrink-0 cursor-pointer"
+        className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-15 md:h-15 rounded-full bg-[#25D366] hover:bg-[#20bd5a] active:scale-95 text-white shadow-xl shadow-emerald-900/25 transition-all duration-200 border-2 border-white focus:outline-none focus:ring-4 focus:ring-emerald-300 shrink-0 cursor-pointer"
       >
         {/* Subtle breathing ripple */}
         <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-25 animate-ping -z-10 pointer-events-none" />

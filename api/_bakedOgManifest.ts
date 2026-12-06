@@ -5,5 +5,5 @@ export interface BakedOgImageEntry {
   bytes: number;
 }
 
-// Auto-updated during `npm run build` by scripts/generate-ssr-assets.mjs
+// Auto-generated during build by scripts/generate-ssr-assets.mjs
 export const BAKED_OG_MANIFEST: Record<string, BakedOgImageEntry> = {};

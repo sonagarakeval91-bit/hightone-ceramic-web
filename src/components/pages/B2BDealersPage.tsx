@@ -74,6 +74,7 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
       if (h === '#order' || h === '#create-order') setB2bTab('order');
       else if (h === '#become-dealer') setB2bTab('become-dealer');
       else if (h === '#dealer-portal' || h === '#portal') setB2bTab('portal');
+      else if (h === '#inquiry') setB2bTab('inquiry');
     };
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
@@ -318,30 +319,28 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
   };
 
   return (
-    <div className="space-y-10 sm:space-y-14 pb-12">
-      
+    <div className="bg-[#F6F5F2] space-y-12 sm:space-y-16 pb-0">
+
       {/* 1. BREADCRUMB BAR */}
-      <div className="border-b border-[#e2e8f0] bg-white">
+      <div className="border-b border-[#E6E4DF] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          
+
           {/* Breadcrumb path */}
-          <div className="flex items-center space-x-1.5 text-[#64748b] font-mono uppercase text-[11px]">
+          <div className="flex items-center space-x-1.5 text-[#66707D] text-xs">
             <button
               onClick={() => { onNavigate('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="hover:text-[#0F2E52] cursor-pointer"
+              className="hover:text-[#0B192C] cursor-pointer"
             >
-              HOME
+              Home
             </button>
             <span>/</span>
-            <span className="text-[#0F2E52] font-semibold">B2B DEALERS &amp; WHOLESALE</span>
+            <span className="text-[#0B192C] font-medium">B2B Dealers &amp; Wholesale</span>
           </div>
 
-          {/* Operational Status Pill */}
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white/85 backdrop-blur-md text-[#0F2E52] rounded-full font-mono text-[10px] sm:text-[11px] font-medium border border-slate-200/90 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-semibold uppercase">
-              FACTORY DISPATCH OPERATIONAL • THANGADH, GUJARAT
-            </span>
+          {/* Operational Status */}
+          <div className="inline-flex items-center space-x-2 text-[#525A65] text-[11px] font-mono uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+            <span>Factory Dispatch Operational · Thangadh, Gujarat</span>
           </div>
 
         </div>
@@ -351,22 +350,22 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
       {/* 2. HERO SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
+
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#64748b] block">
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#8B5E3C] block">
               DIRECT MANUFACTURING LOGISTICS
             </span>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-bold tracking-[-0.03em] text-[#0F2E52] leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-light tracking-[-0.025em] text-[#0B192C] leading-[1.1]">
               Partner With Hightone Ceramic
             </h1>
 
-            <h2 className="font-display text-base sm:text-lg font-semibold text-[#1e3a5f] leading-snug">
+            <h2 className="font-display text-base sm:text-lg font-medium text-[#3E4652] leading-snug">
               Simple Wholesale Supply &amp; Dealership Inquiries Direct From Our Thangadh Factory
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#515f74] leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-[#525A65] leading-relaxed max-w-xl">
               Direct factory pricing, verified stock availability, and reliable truckload dispatches for sanitaryware dealers, distributors, showroom owners, and plumbing contractors across India.
             </p>
 
@@ -379,20 +378,20 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
                   setReorderSource(null);
                   switchB2bTab('order', true);
                 }}
-                className="inline-flex items-center space-x-2 px-5 py-3 bg-[#0F2E52] hover:bg-[#1e3a5f] text-white rounded-[3px] text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="inline-flex items-center space-x-2 px-5 py-3 bg-[#0B192C] hover:bg-[#162B47] text-white rounded-[2px] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
               >
-                <Package className="w-4 h-4 text-sky-300" />
+                <Package className="w-4 h-4 text-[#D4B499]" />
                 <span>Create Dealer Order</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => switchB2bTab('portal', true)}
-                className="inline-flex items-center space-x-2 px-4 py-3 bg-white hover:bg-slate-50 text-[#0F2E52] border border-[#0F2E52] rounded-[3px] text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="inline-flex items-center space-x-2 px-4 py-3 bg-white hover:bg-[#F6F5F2] text-[#0B192C] border border-[#0B192C] rounded-[2px] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 {dealerSession ? (
                   <>
-                    <UserCheck className="w-4 h-4 text-emerald-600" />
+                    <UserCheck className="w-4 h-4 text-emerald-700" />
                     <span>My Dealer Orders ({dealerSession.firmName})</span>
                   </>
                 ) : (
@@ -407,40 +406,40 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
                 <button
                   type="button"
                   onClick={() => switchB2bTab('become-dealer', true)}
-                  className="inline-flex items-center space-x-2 px-4 py-3 bg-[#f8fafc] hover:bg-slate-100 text-[#0F2E52] border border-[#cbd5e1] rounded-[3px] text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+                  className="inline-flex items-center space-x-2 px-4 py-3 bg-white hover:bg-[#EFECE6] text-[#0B192C] border border-[#D4D0C7] rounded-[2px] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Want to Become a Dealer</span>
+                  <UserPlus className="w-3.5 h-3.5 text-[#8B5E3C]" />
+                  <span>Become a Dealer</span>
                 </button>
               )}
             </div>
 
             {/* 3 Metrics Row */}
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#e2e8f0]">
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E6E4DF]">
               <div>
-                <span className="block font-display text-2xl sm:text-3xl font-bold text-[#0F2E52]">
+                <span className="block font-display text-2xl sm:text-3xl font-light text-[#0B192C]">
                   100%
                 </span>
-                <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
-                  PLANT DIRECT SUPPLY
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#66707D]">
+                  Plant Direct Supply
                 </span>
               </div>
 
               <div>
-                <span className="block font-display text-2xl sm:text-3xl font-bold text-[#0F2E52]">
+                <span className="block font-display text-2xl sm:text-3xl font-light text-[#0B192C]">
                   4 Hours
                 </span>
-                <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
-                  RAPID DIRECT QUOTE
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#66707D]">
+                  Rapid Direct Quote
                 </span>
               </div>
 
               <div>
-                <span className="block font-display text-2xl sm:text-3xl font-bold text-[#0F2E52]">
+                <span className="block font-display text-2xl sm:text-3xl font-light text-[#0B192C]">
                   Zero
                 </span>
-                <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
-                  MIDDLEMAN MARGINS
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#66707D]">
+                  Middleman Margins
                 </span>
               </div>
             </div>
@@ -449,40 +448,33 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
 
           {/* Right Column: Warehouse Graphic & Plant Status Card */}
           <div className="lg:col-span-5">
-            <div className="border border-[#cbd5e1] rounded-[4px] overflow-hidden bg-white shadow-md">
-              
+            <div className="border border-[#E6E4DF] rounded-[2px] overflow-hidden bg-white">
+
               {/* Photo Area with Direct Loading Scene */}
-              <div className="relative aspect-4/3 bg-[#f1f5f9] overflow-hidden">
+              <div className="relative aspect-4/3 bg-[#EFECE6] overflow-hidden">
                 <img
                   src={siteMedia.dispatch_loading}
                   alt="Hightone Thangadh Warehouse and Factory Loading"
                   className="w-full h-full object-cover"
                 />
-                
-                {/* Warehouse Tag Markers with Frosted Glass Effect */}
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-sans font-semibold tracking-wider uppercase border border-white/35 shadow-sm transition-all">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 shrink-0 shadow-[0_0_6px_rgba(103,232,249,0.9)]" />
-                  <span>THANGADH - A1</span>
-                </div>
-
-                <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-sans font-semibold tracking-wider uppercase border border-white/35 shadow-sm transition-all">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
-                  <span>HIGHTONE DISPATCH</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07111E]/55 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-3 bg-[#07111E]/80 backdrop-blur-sm text-white px-3 py-1 rounded-[2px] font-mono text-[10px] uppercase tracking-wider">
+                  THANGADH · BAY A1 DISPATCH
                 </div>
               </div>
 
               {/* Bottom Strip: Dispatch Facility Status */}
-              <div className="p-4 bg-white border-t border-[#e2e8f0] flex items-center justify-between">
+              <div className="p-4 bg-white border-t border-[#E6E4DF] flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748b] block font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#8B5E3C] block font-semibold">
                     DISPATCH FACILITY STATUS
                   </span>
-                  <span className="font-display font-bold text-[#0F2E52] text-sm">
+                  <span className="font-display font-semibold text-[#0B192C] text-sm">
                     Thangadh Plant Operational
                   </span>
                 </div>
-                <div className="w-8 h-8 rounded-[2px] bg-[#f2f4f6] border border-[#e2e8f0] flex items-center justify-center text-[#0F2E52]">
-                  <Truck className="w-4 h-4 text-[#0F2E52]" />
+                <div className="w-8 h-8 rounded-[2px] bg-[#F6F5F2] border border-[#E6E4DF] flex items-center justify-center text-[#0B192C]">
+                  <Truck className="w-4 h-4 text-[#8B5E3C]" />
                 </div>
               </div>
 
@@ -497,23 +489,23 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
         <div
           role="tablist"
           aria-label="Dealer Workspace Sections"
-          className="bg-[#f8fafc] border border-[#e2e8f0] rounded-[4px] p-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 shadow-2xs"
+          className="bg-white border border-[#E6E4DF] rounded-[2px] p-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5"
         >
           <button
             type="button"
             role="tab"
             aria-selected={b2bTab === 'portal'}
             onClick={() => switchB2bTab('portal')}
-            className={`px-3.5 py-2.5 rounded-[3px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3.5 py-2.5 rounded-[2px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
               b2bTab === 'portal'
-                ? 'bg-[#0F2E52] text-white shadow-xs'
-                : 'bg-white text-[#0F2E52] border border-[#e2e8f0] hover:border-[#0F2E52]/40 hover:bg-slate-50'
+                ? 'bg-[#0B192C] text-white'
+                : 'bg-[#F6F5F2] text-[#0B192C] border border-[#E6E4DF] hover:border-[#0B192C]'
             }`}
           >
             {dealerSession ? (
-              <UserCheck className={`w-4 h-4 shrink-0 ${b2bTab === 'portal' ? 'text-sky-300' : 'text-[#0F2E52]'}`} />
+              <UserCheck className={`w-4 h-4 shrink-0 ${b2bTab === 'portal' ? 'text-[#D4B499]' : 'text-[#0B192C]'}`} />
             ) : (
-              <LogIn className={`w-4 h-4 shrink-0 ${b2bTab === 'portal' ? 'text-sky-300' : 'text-[#0F2E52]'}`} />
+              <LogIn className={`w-4 h-4 shrink-0 ${b2bTab === 'portal' ? 'text-[#D4B499]' : 'text-[#0B192C]'}`} />
             )}
             <span className="truncate">{dealerSession ? 'My Dealer Orders' : 'Dealer Sign In'}</span>
           </button>
@@ -527,13 +519,13 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
               setReorderSource(null);
               switchB2bTab('order');
             }}
-            className={`px-3.5 py-2.5 rounded-[3px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3.5 py-2.5 rounded-[2px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
               b2bTab === 'order'
-                ? 'bg-[#0F2E52] text-white shadow-xs'
-                : 'bg-white text-[#0F2E52] border border-[#e2e8f0] hover:border-[#0F2E52]/40 hover:bg-slate-50'
+                ? 'bg-[#0B192C] text-white'
+                : 'bg-[#F6F5F2] text-[#0B192C] border border-[#E6E4DF] hover:border-[#0B192C]'
             }`}
           >
-            <Package className={`w-4 h-4 shrink-0 ${b2bTab === 'order' ? 'text-sky-300' : 'text-[#0F2E52]'}`} />
+            <Package className={`w-4 h-4 shrink-0 ${b2bTab === 'order' ? 'text-[#D4B499]' : 'text-[#0B192C]'}`} />
             <span className="truncate">{editingOrder ? 'Edit Active Order' : 'Create Dealer Order'}</span>
           </button>
 
@@ -542,13 +534,13 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
             role="tab"
             aria-selected={b2bTab === 'become-dealer'}
             onClick={() => switchB2bTab('become-dealer')}
-            className={`px-3.5 py-2.5 rounded-[3px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3.5 py-2.5 rounded-[2px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
               b2bTab === 'become-dealer'
-                ? 'bg-[#0F2E52] text-white shadow-xs'
-                : 'bg-white text-[#0F2E52] border border-[#e2e8f0] hover:border-[#0F2E52]/40 hover:bg-slate-50'
+                ? 'bg-[#0B192C] text-white'
+                : 'bg-[#F6F5F2] text-[#0B192C] border border-[#E6E4DF] hover:border-[#0B192C]'
             }`}
           >
-            <UserPlus className={`w-4 h-4 shrink-0 ${b2bTab === 'become-dealer' ? 'text-sky-300' : 'text-[#0F2E52]'}`} />
+            <UserPlus className={`w-4 h-4 shrink-0 ${b2bTab === 'become-dealer' ? 'text-[#D4B499]' : 'text-[#0B192C]'}`} />
             <span className="truncate">Become a Dealer</span>
           </button>
 
@@ -557,13 +549,13 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
             role="tab"
             aria-selected={b2bTab === 'inquiry'}
             onClick={() => switchB2bTab('inquiry')}
-            className={`px-3.5 py-2.5 rounded-[3px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3.5 py-2.5 rounded-[2px] font-semibold text-xs flex items-center justify-center sm:justify-start gap-2 transition-all cursor-pointer whitespace-nowrap ${
               b2bTab === 'inquiry'
-                ? 'bg-[#0F2E52] text-white shadow-xs'
-                : 'bg-white text-[#0F2E52] border border-[#e2e8f0] hover:border-[#0F2E52]/40 hover:bg-slate-50'
+                ? 'bg-[#0B192C] text-white'
+                : 'bg-[#F6F5F2] text-[#0B192C] border border-[#E6E4DF] hover:border-[#0B192C]'
             }`}
           >
-            <FileText className={`w-4 h-4 shrink-0 ${b2bTab === 'inquiry' ? 'text-sky-300' : 'text-[#0F2E52]'}`} />
+            <FileText className={`w-4 h-4 shrink-0 ${b2bTab === 'inquiry' ? 'text-[#D4B499]' : 'text-[#0B192C]'}`} />
             <span className="truncate">Wholesale Inquiry</span>
           </button>
         </div>
@@ -1533,13 +1525,13 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
       )}
 
       {/* 7. PRE-FOOTER FULL CTA BAR */}
-      <section className="bg-[#001936] text-white py-12 px-4 sm:px-6 lg:px-8 border-y border-[#0F2E52]">
+      <section className="bg-[#122640] text-white py-12 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-300 font-semibold block">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#D4B499] font-semibold block">
               EX-FACTORY SUPPLY DIRECT
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold">
+            <h2 className="font-display text-2xl sm:text-3xl font-light text-white">
               Direct Ceramic Orders &amp; Dealer Inquiries
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
@@ -1550,7 +1542,7 @@ export const B2BDealersPage: React.FC<B2BDealersPageProps> = ({
           <div>
             <a
               href={sanitizePhoneForTel(companyInfo.primary_phone)}
-              className="px-6 py-3 bg-white hover:bg-slate-100 text-[#001936] text-xs font-bold rounded-[3px] flex items-center space-x-2 transition-colors"
+              className="px-6 py-3 bg-white hover:bg-[#F6F5F2] text-[#0B192C] text-xs font-semibold uppercase tracking-wider rounded-[2px] flex items-center space-x-2 transition-colors"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>Call Us</span>

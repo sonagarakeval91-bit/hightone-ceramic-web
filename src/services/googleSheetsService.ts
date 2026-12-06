@@ -308,6 +308,7 @@ function scoreCollectionsTab(rows: string[][]): number {
   if (header.some(h => ['subtitle', 'subheading', 'tagline'].includes(h))) score += 10;
   if (header.some(h => ['tagbadge', 'badge', 'tag'].includes(h))) score += 10;
   if (header.some(h => ['home', 'showonhome', 'order', 'homeorder'].includes(h))) score += 15;
+  if (header.some(h => ['collectionfilter', 'collectiongroup', 'collectionsection', 'group', 'division'].includes(h))) score += 10;
 
   // Check data rows for sanitaryware keywords
   const sanitaryKeywords = [
@@ -1212,6 +1213,23 @@ export async function fetchAllDataFromGoogleSheet(sheetId: string): Promise<Fetc
           }
         }
 
+        // Optional Collection Filter / Group column (Column H in Collections sheet)
+        const collectionFilter = getCol(
+          row,
+          'collectionfilter',
+          'collection_filter',
+          'collection filter',
+          'collectiongroup',
+          'collection_group',
+          'collection group',
+          'collectiondivision',
+          'collection_division',
+          'collection division',
+          'group',
+          'section',
+          'division'
+        );
+
         // Optional SEO columns
         const seoTitle = getCol(
           row,
@@ -1255,6 +1273,7 @@ export async function fetchAllDataFromGoogleSheet(sheetId: string): Promise<Fetc
           ...(coverImage ? { coverImage } : {}),
           ...(showOnHome !== undefined ? { showOnHome } : {}),
           ...(relatedCollections && relatedCollections.length > 0 ? { relatedCollections } : {}),
+          ...(collectionFilter ? { collectionFilter } : {}),
           ...(seoTitle ? { seoTitle } : {}),
           ...(seoDescription ? { seoDescription } : {}),
           ...(seoKeywords ? { seoKeywords } : {}),

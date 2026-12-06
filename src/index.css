@@ -3,36 +3,52 @@
 @theme {
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Inter', sans-serif;
-  --font-mono: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
-  --color-foundry: #0F2E52;
-  --color-foundry-dark: #001936;
-  --color-foundry-light: #1e3a5f;
-  --color-slate-body: #334155;
-  --color-slate-muted: #64748b;
-  --color-border-hairline: #e2e8f0;
-  --color-border-hover: #cbd5e1;
-  --color-surface-canvas: #f7f9fb;
-  --color-surface-card: #ffffff;
+  --color-foundry: #0B192C;
+  --color-foundry-dark: #07111E;
+  --color-foundry-light: #162B47;
+  --color-clay: #8B5E3C;
+  --color-slate-body: #3E4652;
+  --color-slate-muted: #66707D;
+  --color-border-hairline: #E6E4DF;
+  --color-border-hover: #C8C4BC;
+  --color-surface-canvas: #F6F5F2;
+  --color-surface-stone: #EFECE6;
+  --color-surface-card: #FFFFFF;
 }
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #f7f9fb;
-  color: #191c1e;
+  background-color: #F6F5F2;
+  color: #12161B;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Custom architectural hairline utility */
+/* Custom architectural hairline utilities */
 .hairline-border {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E6E4DF;
 }
 
 .hairline-divider {
   height: 1px;
-  background-color: #e2e8f0;
+  background-color: #E6E4DF;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms ease-out forwards;
 }

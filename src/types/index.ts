@@ -43,6 +43,7 @@ export interface CategoryMeta {
   order?: number;
   homeOrder?: number;
   relatedCollections?: string[];
+  collectionFilter?: string;
   seoTitle?: string;
   seoDescription?: string;
   seoKeywords?: string;

@@ -356,12 +356,12 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f7f9fb] text-[#191c1e] relative">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F2] text-[#12161B] relative">
       {/* Main Header */}
       <Header
         currentPage={currentPage}
-        onNavigate={(page) => navigateTo(page, page === 'collections' ? 'all' : undefined)}
-        onOpenQuote={() => handleOpenQuote()}
+        onNavigate={(page, category) => navigateTo(page, category ?? (page === 'collections' ? 'all' : undefined))}
+        onOpenQuote={handleOpenQuote}
       />
 
       {/* Main Content View */}
