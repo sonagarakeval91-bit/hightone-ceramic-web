@@ -148,6 +148,7 @@ export function buildMergedCategoriesList(
       showOnHome: meta.showOnHome,
       order: meta.order,
       homeOrder: meta.homeOrder,
+      ...(meta.collectionFilter ? { collectionFilter: meta.collectionFilter } : {}),
       relatedCollections: meta.relatedCollections || defaultCat?.relatedCollections
     });
   }

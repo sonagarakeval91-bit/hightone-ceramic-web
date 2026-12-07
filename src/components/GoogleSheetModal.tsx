@@ -1064,6 +1064,9 @@ export const GoogleSheetModal: React.FC<GoogleSheetModalProps> = ({ isOpen, onCl
         subtitle: item.subtitle,
         tagBadge: item.tagBadge,
         coverImage: item.coverImage,
+        ...(item.description ? { description: item.description } : {}),
+        ...(item.collectionFilter ? { collectionFilter: item.collectionFilter } : {}),
+        ...(item.relatedCollections ? { relatedCollections: item.relatedCollections } : {}),
         order: item.order ?? idx + 1,
         ...(item.homeOrder !== undefined ? { homeOrder: item.homeOrder } : {}),
         ...(item.showOnHome !== undefined ? { showOnHome: item.showOnHome } : {})

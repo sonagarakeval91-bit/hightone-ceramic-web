@@ -319,6 +319,7 @@ const STORAGE_KEY_MEDIA = 'hightone_cached_media';
 const STORAGE_KEY_COMPANY = 'hightone_cached_company';
 const STORAGE_KEY_FAQS = 'hightone_cached_faqs';
 const STORAGE_KEY_COLLECTIONS = 'hightone_cached_collections_meta';
+const STORAGE_KEY_COLLECTION_OVERRIDES = 'hightone_collection_order_overrides';
 const STORAGE_KEY_LEGAL = 'hightone_cached_legal_policies';
 const STORAGE_KEY_LAST_SYNC = 'hightone_last_sync_time';
 const STORAGE_KEY_PRODUCT_CONFIGS = 'hightone_product_configs';
@@ -355,6 +356,47 @@ function cleanTrapValue(raw?: string | null): string {
   ];
   if (invalid.includes(lower)) return '';
   return trimmed;
+}
+
+function extractCollectionOverrides(
+  meta: Record<string, Partial<CategoryMeta>>
+): Record<string, Partial<CategoryMeta>> {
+  const result: Record<string, Partial<CategoryMeta>> = {};
+  for (const [key, entry] of Object.entries(meta || {})) {
+    if (!entry || typeof entry !== 'object') continue;
+    const cleaned: Partial<CategoryMeta> = {
+      id: entry.id || key,
+      ...(entry.order !== undefined ? { order: entry.order } : {}),
+      ...(entry.homeOrder !== undefined ? { homeOrder: entry.homeOrder } : {}),
+      ...(entry.showOnHome !== undefined ? { showOnHome: entry.showOnHome } : {}),
+      ...(entry.title ? { title: entry.title } : {}),
+      ...(entry.shortLabel ? { shortLabel: entry.shortLabel } : {}),
+      ...(entry.subtitle ? { subtitle: entry.subtitle } : {}),
+      ...(entry.tagBadge ? { tagBadge: entry.tagBadge } : {}),
+      ...(entry.coverImage ? { coverImage: entry.coverImage } : {}),
+      ...(entry.description ? { description: entry.description } : {}),
+      ...(entry.collectionFilter ? { collectionFilter: entry.collectionFilter } : {}),
+      ...(entry.relatedCollections ? { relatedCollections: entry.relatedCollections } : {})
+    };
+    result[key] = cleaned;
+  }
+  return result;
+}
+
+function mergeCollectionsWithOverrides(
+  baseMeta: Record<string, Partial<CategoryMeta>>,
+  overrides: Record<string, Partial<CategoryMeta>>
+): Record<string, Partial<CategoryMeta>> {
+  const merged: Record<string, Partial<CategoryMeta>> = { ...(baseMeta || {}) };
+  for (const [key, override] of Object.entries(overrides || {})) {
+    if (!override || typeof override !== 'object') continue;
+    merged[key] = {
+      ...(merged[key] || {}),
+      ...override,
+      id: override.id || merged[key]?.id || key
+    };
+  }
+  return merged;
 }
 
 function ensureUniqueProducts(items: ProductItem[]): ProductItem[] {
@@ -514,15 +556,32 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return WHOLESALE_FAQS;
   });
 
-  const [collectionsMeta, setCollectionsMeta] = useState<Record<string, Partial<CategoryMeta>>>(() => {
+  const [collectionOrderOverrides, setCollectionOrderOverrides] = useState<Record<string, Partial<CategoryMeta>>>(() => {
     try {
-      const cached = localStorage.getItem(STORAGE_KEY_COLLECTIONS);
+      const cached = localStorage.getItem(STORAGE_KEY_COLLECTION_OVERRIDES);
       if (cached) return JSON.parse(cached);
     } catch {
       // fallback
     }
     return {};
   });
+  const collectionOrderOverridesRef = React.useRef<Record<string, Partial<CategoryMeta>>>(collectionOrderOverrides);
+  collectionOrderOverridesRef.current = collectionOrderOverrides;
+
+  const [collectionsMeta, setCollectionsMeta] = useState<Record<string, Partial<CategoryMeta>>>(() => {
+    try {
+      const cached = localStorage.getItem(STORAGE_KEY_COLLECTIONS);
+      const cachedOverrides = localStorage.getItem(STORAGE_KEY_COLLECTION_OVERRIDES);
+      const parsedBase = cached ? JSON.parse(cached) : {};
+      const parsedOverrides = cachedOverrides ? JSON.parse(cachedOverrides) : {};
+      return mergeCollectionsWithOverrides(parsedBase, parsedOverrides);
+    } catch {
+      // fallback
+    }
+    return {};
+  });
+  const collectionsMetaRef = React.useRef<Record<string, Partial<CategoryMeta>>>(collectionsMeta);
+  collectionsMetaRef.current = collectionsMeta;
 
   const [legalPolicies, setLegalPolicies] = useState<LegalPoliciesMap>(() => {
     try {
@@ -930,11 +989,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const data = await fetchAllDataFromGoogleSheet(targetId);
       const uniqueProducts = ensureUniqueProducts(data.products);
+      const mergedCollections = mergeCollectionsWithOverrides(
+        data.collectionsMeta || {},
+        collectionOrderOverridesRef.current
+      );
       setProducts(uniqueProducts);
       setSiteMedia(data.siteMedia);
       setCompanyInfo(data.companyInfo);
       setFaqs(data.faqs);
-      setCollectionsMeta(data.collectionsMeta || {});
+      collectionsMetaRef.current = mergedCollections;
+      setCollectionsMeta(mergedCollections);
       setLegalPolicies(data.legalPolicies || {});
 
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -946,7 +1010,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem(STORAGE_KEY_MEDIA, JSON.stringify(data.siteMedia));
       localStorage.setItem(STORAGE_KEY_COMPANY, JSON.stringify(data.companyInfo));
       localStorage.setItem(STORAGE_KEY_FAQS, JSON.stringify(data.faqs));
-      localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(data.collectionsMeta || {}));
+      localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(mergedCollections));
       localStorage.setItem(STORAGE_KEY_LEGAL, JSON.stringify(data.legalPolicies || {}));
       localStorage.setItem(STORAGE_KEY_LAST_SYNC, timeStr);
 
@@ -970,7 +1034,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           legalPolicies: data.legalPolicies || {}
         }).catch((err) => console.error('Cloud CMS SEO/legal write failed:', err));
         saveCatalogSettingsToCloud({
-          collectionsMeta: data.collectionsMeta || {},
+          collectionsMeta: mergedCollections,
           companyInfo: data.companyInfo,
           sheetId: targetId
         }).catch((err) => console.error('Cloud catalog settings write failed:', err));
@@ -2424,10 +2488,18 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateCollectionsMeta = (updated: Record<string, Partial<CategoryMeta>>) => {
+    const nextOverrides = extractCollectionOverrides(updated);
+    collectionOrderOverridesRef.current = nextOverrides;
+    collectionsMetaRef.current = updated;
+    setCollectionOrderOverrides(nextOverrides);
     setCollectionsMeta(updated);
     localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(updated));
+    localStorage.setItem(STORAGE_KEY_COLLECTION_OVERRIDES, JSON.stringify(nextOverrides));
     if (isFullAdminCloud()) {
-      saveCatalogSettingsToCloud({ collectionsMeta: updated }).catch(() => {});
+      saveCatalogSettingsToCloud({
+        collectionsMeta: updated,
+        collectionOrderOverrides: nextOverrides
+      }).catch(() => {});
     }
   };
 
@@ -2438,25 +2510,54 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCollectionsMeta((prev) => {
       const copy = { ...prev };
       const current = copy[collectionId] || { id: collectionId };
-      copy[collectionId] = {
+      const updatedEntry: Partial<CategoryMeta> = {
         ...current,
         ...(orderUpdates.order !== undefined ? { order: orderUpdates.order } : {}),
         ...(orderUpdates.homeOrder !== undefined ? { homeOrder: orderUpdates.homeOrder } : {}),
         ...(orderUpdates.showOnHome !== undefined ? { showOnHome: orderUpdates.showOnHome } : {})
       };
+      copy[collectionId] = updatedEntry;
+
+      const nextOverrides: Record<string, Partial<CategoryMeta>> = {
+        ...collectionOrderOverridesRef.current,
+        [collectionId]: {
+          ...(collectionOrderOverridesRef.current[collectionId] || {}),
+          id: collectionId,
+          ...(orderUpdates.order !== undefined ? { order: orderUpdates.order } : {}),
+          ...(orderUpdates.homeOrder !== undefined ? { homeOrder: orderUpdates.homeOrder } : {}),
+          ...(orderUpdates.showOnHome !== undefined ? { showOnHome: orderUpdates.showOnHome } : {})
+        }
+      };
+      collectionOrderOverridesRef.current = nextOverrides;
+      collectionsMetaRef.current = copy;
+      setCollectionOrderOverrides(nextOverrides);
       localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(copy));
+      localStorage.setItem(STORAGE_KEY_COLLECTION_OVERRIDES, JSON.stringify(nextOverrides));
       if (isFullAdminCloud()) {
-        saveCatalogSettingsToCloud({ collectionsMeta: copy }).catch(() => {});
+        saveCatalogSettingsToCloud({
+          collectionsMeta: copy,
+          collectionOrderOverrides: nextOverrides
+        }).catch(() => {});
       }
       return copy;
     });
   };
 
   const resetCollectionsOrder = () => {
+    collectionOrderOverridesRef.current = {};
+    collectionsMetaRef.current = {};
+    setCollectionOrderOverrides({});
     setCollectionsMeta({});
     localStorage.removeItem(STORAGE_KEY_COLLECTIONS);
+    localStorage.removeItem(STORAGE_KEY_COLLECTION_OVERRIDES);
     if (isFullAdminCloud()) {
-      saveCatalogSettingsToCloud({ collectionsMeta: {} }).catch(() => {});
+      saveCatalogSettingsToCloud({
+        collectionsMeta: {},
+        collectionOrderOverrides: {}
+      }).catch(() => {});
+    }
+    if (sheetId) {
+      syncWithSheet(sheetId).catch(() => {});
     }
   };
 
@@ -2587,6 +2688,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     designCodesList?: string[];
     globalDefaultCode?: string;
     collectionsMeta?: Record<string, Partial<CategoryMeta>>;
+    collectionOrderOverrides?: Record<string, Partial<CategoryMeta>>;
     companyInfo?: CompanyInfoMap;
     productionCheckedKeys?: Record<string, boolean>;
   }) => {
@@ -2618,10 +2720,40 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       } catch {}
     }
-    if (settings.collectionsMeta && typeof settings.collectionsMeta === 'object') {
-      setCollectionsMeta(settings.collectionsMeta);
+    const incomingOverrides =
+      settings.collectionOrderOverrides && typeof settings.collectionOrderOverrides === 'object'
+        ? settings.collectionOrderOverrides
+        : undefined;
+    if (incomingOverrides !== undefined) {
+      collectionOrderOverridesRef.current = incomingOverrides;
+      setCollectionOrderOverrides(incomingOverrides);
       try {
-        localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(settings.collectionsMeta));
+        localStorage.setItem(STORAGE_KEY_COLLECTION_OVERRIDES, JSON.stringify(incomingOverrides));
+      } catch {}
+    }
+
+    const activeOverrides =
+      incomingOverrides !== undefined ? incomingOverrides : collectionOrderOverridesRef.current;
+
+    if (settings.collectionsMeta && typeof settings.collectionsMeta === 'object') {
+      const mergedCollections = mergeCollectionsWithOverrides(
+        settings.collectionsMeta,
+        activeOverrides
+      );
+      collectionsMetaRef.current = mergedCollections;
+      setCollectionsMeta(mergedCollections);
+      try {
+        localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(mergedCollections));
+      } catch {}
+    } else if (incomingOverrides && Object.keys(incomingOverrides).length > 0) {
+      const mergedCollections = mergeCollectionsWithOverrides(
+        collectionsMetaRef.current,
+        incomingOverrides
+      );
+      collectionsMetaRef.current = mergedCollections;
+      setCollectionsMeta(mergedCollections);
+      try {
+        localStorage.setItem(STORAGE_KEY_COLLECTIONS, JSON.stringify(mergedCollections));
       } catch {}
     }
     if (settings.companyInfo && typeof settings.companyInfo === 'object') {
@@ -3016,6 +3148,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
               designCodesList,
               globalDefaultCode,
               collectionsMeta,
+              collectionOrderOverrides: collectionOrderOverridesRef.current,
               companyInfo,
               sheetId
             })

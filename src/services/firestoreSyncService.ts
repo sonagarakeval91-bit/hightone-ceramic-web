@@ -730,6 +730,7 @@ export interface CloudCatalogSettingsPayload {
   designCodesList?: string[];
   globalDefaultCode?: string;
   collectionsMeta?: Record<string, Partial<CategoryMeta>>;
+  collectionOrderOverrides?: Record<string, Partial<CategoryMeta>>;
   companyInfo?: CompanyInfoMap;
   sheetId?: string | null;
   productionCheckedKeys?: Record<string, boolean>;
