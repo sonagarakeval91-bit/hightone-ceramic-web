@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenS
                   onClick={(e) => { e.preventDefault(); onNavigate('b2b'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  B2B &amp; Dealers
+                  Dealers
                 </a>
               </li>
               <li>
@@ -123,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenS
                   onClick={(e) => { e.preventDefault(); onNavigate('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Plant &amp; Heritage
+                  About Us
                 </a>
               </li>
               <li>
@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenS
                   onClick={(e) => { e.preventDefault(); onNavigate('blog'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Technical Journal
+                  Resources
                 </a>
               </li>
               <li>

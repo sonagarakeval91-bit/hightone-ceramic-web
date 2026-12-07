@@ -22,7 +22,7 @@ interface HeaderProps {
   onOpenQuote: (initialInterest?: string) => void;
 }
 
-type DesktopMenuId = 'collections' | 'b2b' | 'about' | null;
+type DesktopMenuId = 'collections' | 'b2b' | null;
 
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
@@ -31,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { siteMedia, companyInfo, collectionsMeta, products } = useWebsiteData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<'collections' | 'b2b' | 'about' | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<'collections' | 'b2b' | null>(null);
   const [mobileCollectionGroup, setMobileCollectionGroup] = useState<string | null>(null);
   const [logoLoadError, setLogoLoadError] = useState(false);
   const [openMenu, setOpenMenu] = useState<DesktopMenuId>(null);
@@ -103,17 +103,10 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const b2bMenuItems = [
+    { label: 'Become an Authorized Dealer', hash: '#become-dealer' },
     { label: 'Dealer Portal & Orders', hash: '#dealer-portal' },
     { label: 'Create Dealer Order', hash: '#order' },
-    { label: 'Become an Authorized Dealer', hash: '#become-dealer' },
     { label: 'Wholesale Inquiry & Dispatch', hash: '#inquiry' }
-  ];
-
-  const aboutMenuItems = [
-    { label: 'Thangadh Plant Overview', page: 'about' as PageId },
-    { label: '1,200°C Tunnel Kiln & QA', page: 'about' as PageId },
-    { label: 'Visit Factory & Directions', page: 'about' as PageId },
-    { label: 'Technical Journal & Guides', page: 'blog' as PageId }
   ];
 
   return (
@@ -227,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
                     : 'text-[#525A65] font-medium hover:text-[#0B192C]'
                 }`}
               >
-                <span>B2B &amp; Dealers</span>
+                <span>Dealers</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     openMenu === 'b2b' ? 'rotate-180 text-[#0B192C]' : ''
@@ -260,53 +253,23 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
 
-            {/* Plant & Heritage Dropdown Trigger */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleOpenMenu('about')}
+            {/* Direct About Us Navigation Link */}
+            <a
+              href="/about"
+              onMouseEnter={() => handleOpenMenu(null)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('about');
+              }}
+              className={`relative text-[12.5px] uppercase tracking-[0.08em] transition-colors py-5 cursor-pointer whitespace-nowrap focus:outline-none ${
+                currentPage === 'about'
+                  ? 'text-[#0B192C] font-semibold'
+                  : 'text-[#525A65] font-medium hover:text-[#0B192C]'
+              }`}
             >
-              <button
-                type="button"
-                aria-expanded={openMenu === 'about'}
-                onClick={() => handleNavClick('about')}
-                className={`relative inline-flex items-center space-x-1 text-[12.5px] uppercase tracking-[0.08em] transition-colors py-5 cursor-pointer whitespace-nowrap focus:outline-none ${
-                  currentPage === 'about' || openMenu === 'about'
-                    ? 'text-[#0B192C] font-semibold'
-                    : 'text-[#525A65] font-medium hover:text-[#0B192C]'
-                }`}
-              >
-                <span>Plant &amp; Heritage</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    openMenu === 'about' ? 'rotate-180 text-[#0B192C]' : ''
-                  }`}
-                />
-                {currentPage === 'about' && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B192C]" />
-                )}
-              </button>
-
-              {openMenu === 'about' && (
-                <div
-                  onMouseEnter={clearCloseTimer}
-                  className="absolute left-0 top-full w-64 bg-white border border-[#E6E4DF] shadow-xl py-3 z-50 animate-fadeIn"
-                >
-                  {aboutMenuItems.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.page === 'blog' ? '/blog' : '/about'}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick(item.page);
-                      }}
-                      className="block px-5 py-2.5 text-[13px] text-[#3E4652] hover:text-[#0B192C] hover:bg-[#F6F5F2] transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+              About Us
+              {currentPage === 'about' && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B192C]" />}
+            </a>
 
             <a
               href="/blog"
@@ -321,7 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
                   : 'text-[#525A65] font-medium hover:text-[#0B192C]'
               }`}
             >
-              Journal
+              Resources
               {currentPage === 'blog' && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B192C]" />}
             </a>
           </nav>
@@ -583,7 +546,7 @@ export const Header: React.FC<HeaderProps> = ({
                 currentPage === 'b2b' ? 'bg-[#F6F5F2] text-[#0B192C] font-semibold' : 'text-[#525A65] font-medium'
               }`}
             >
-              <span>B2B &amp; Dealers</span>
+              <span>Dealers</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${mobileExpanded === 'b2b' ? 'rotate-180' : ''}`} />
             </button>
             {mobileExpanded === 'b2b' && (
@@ -607,7 +570,7 @@ export const Header: React.FC<HeaderProps> = ({
               currentPage === 'about' ? 'bg-[#F6F5F2] text-[#0B192C] font-semibold' : 'text-[#525A65] font-medium'
             }`}
           >
-            <span>Plant &amp; Heritage</span>
+            <span>About Us</span>
             <ChevronRight className="w-4 h-4 text-[#A09D95]" />
           </button>
 
@@ -617,7 +580,7 @@ export const Header: React.FC<HeaderProps> = ({
               currentPage === 'blog' ? 'bg-[#F6F5F2] text-[#0B192C] font-semibold' : 'text-[#525A65] font-medium'
             }`}
           >
-            <span>Journal</span>
+            <span>Resources</span>
             <ChevronRight className="w-4 h-4 text-[#A09D95]" />
           </button>
 
