@@ -229,10 +229,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     ...(product.trapType && !['-', 'n/a', 'na', 'none'].includes(product.trapType.trim().toLowerCase())
       ? [{ label: 'Trap Rough-In', value: product.trapType }]
       : []),
-    ...(product.flushType && product.flushType.trim() ? [{ label: 'Flush System', value: product.flushType }] : []),
-    ...(product.waterAbsorption && product.waterAbsorption.trim()
-      ? [{ label: 'Body Density', value: product.waterAbsorption }]
-      : [])
+    ...(product.flushType && product.flushType.trim() ? [{ label: 'Flush System', value: product.flushType }] : [])
   ];
 
   return (
