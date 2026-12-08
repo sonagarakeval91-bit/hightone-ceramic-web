@@ -407,7 +407,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-6">
                 <button
                   type="button"
                   onClick={() => {
@@ -417,6 +417,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-[#0B192C] hover:text-[#8B5E3C] transition-colors cursor-pointer"
                 >
                   <span>Open B2B &amp; Dealer Portal</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate('catalogue');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-[#8B5E3C] hover:text-[#0B192C] transition-colors cursor-pointer"
+                >
+                  <span>View &amp; Download Catalogue</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

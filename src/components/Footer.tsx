@@ -39,15 +39,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenS
               Request Quote
             </button>
             <a
-              href="/collections"
+              href="/catalogue"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('collections');
+                onNavigate('catalogue');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="px-5 py-2.5 border border-white/25 hover:border-white text-white text-xs font-medium uppercase tracking-wider rounded-[2px] transition-colors inline-flex items-center space-x-1.5"
             >
-              <span>Browse Catalog</span>
+              <span>Digital Catalogue</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -106,6 +106,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenS
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Collections
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/catalogue"
+                  onClick={(e) => { e.preventDefault(); onNavigate('catalogue'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Digital Catalogue
                 </a>
               </li>
               <li>

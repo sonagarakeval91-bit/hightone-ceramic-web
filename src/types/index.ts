@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'collections' | 'blog' | 'b2b' | 'about';
+export type PageId = 'home' | 'collections' | 'catalogue' | 'blog' | 'b2b' | 'about';
 
 export type BlogCategory =
   | 'Technical Specs'

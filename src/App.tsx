@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/pages/HomePage';
 import { B2BDealersPage } from './components/pages/B2BDealersPage';
 import { CollectionsPage } from './components/pages/CollectionsPage';
+import { CataloguePage } from './components/pages/CataloguePage';
 import { BlogPage } from './components/pages/BlogPage';
 import { AboutPage } from './components/pages/AboutPage';
 import { QuoteModal } from './components/QuoteModal';
@@ -110,6 +111,10 @@ function parseCurrentRoute(): RouteState {
       return { page: 'b2b', category: 'all', blogSlug: null, isAdminOpen: false };
     }
 
+    if (rawPath === '/catalogue' || rawPath === '/catalog' || rawPath === '/catalogues') {
+      return { page: 'catalogue', category: 'all', blogSlug: null, isAdminOpen: false };
+    }
+
     if (rawPath === '/about' || rawPath === '/plant' || rawPath === '/factory') {
       return { page: 'about', category: 'all', blogSlug: null, isAdminOpen: false };
     }
@@ -155,12 +160,16 @@ function parseCurrentRoute(): RouteState {
       return { page: 'about', category: 'all', blogSlug: null, isAdminOpen: isAdmin };
     }
 
+    if (hash === '#catalogue' || hash === '#catalog' || hash === '#catalogues') {
+      return { page: 'catalogue', category: 'all', blogSlug: null, isAdminOpen: isAdmin };
+    }
+
     // 3. Query param fallback: ?page=...
     if (colParam) {
       return { page: 'collections', category: normalizeRouteCategory(colParam), blogSlug: null, isAdminOpen: isAdmin };
     }
 
-    if (pageParam && ['home', 'collections', 'blog', 'b2b', 'about'].includes(pageParam)) {
+    if (pageParam && ['home', 'collections', 'catalogue', 'blog', 'b2b', 'about'].includes(pageParam)) {
       return {
         page: pageParam,
         category: colParam ? normalizeRouteCategory(colParam) : 'all',
@@ -201,6 +210,8 @@ function AppContent() {
         targetPath = nextBlogSlug ? `/blog/${encodeURIComponent(nextBlogSlug)}` : '/blog';
       } else if (page === 'b2b') {
         targetPath = '/b2b';
+      } else if (page === 'catalogue') {
+        targetPath = '/catalogue';
       } else if (page === 'about') {
         targetPath = '/about';
       } else {
@@ -231,6 +242,8 @@ function AppContent() {
         targetPath = blogSlug ? `/blog/${encodeURIComponent(blogSlug)}` : '/blog';
       } else if (currentPage === 'b2b') {
         targetPath = '/b2b';
+      } else if (currentPage === 'catalogue') {
+        targetPath = '/catalogue';
       } else if (currentPage === 'about') {
         targetPath = '/about';
       }
@@ -331,6 +344,13 @@ function AppContent() {
       updateDocumentSeo({
         url: colUrl
       });
+    } else if (currentPage === 'catalogue') {
+      updateDocumentSeo({
+        title: 'Digital Catalogue & PDF Download | Hightone Ceramic',
+        description: 'View our 40-page interactive 3D flipbook digital catalogue or download the complete Hightone Ceramic Sanitaryware 2026 PDF catalogue.',
+        keywords: 'Hightone Ceramic catalogue PDF, sanitaryware digital catalogue, bathware flipbook, ceramic product brochure',
+        url: `${origin}/catalogue`
+      });
     }
   }, [currentPage, collectionCategory]);
 
@@ -387,6 +407,13 @@ function AppContent() {
             onOpenQuote={handleOpenQuote}
             activeCategory={collectionCategory}
             onSelectCategory={(category) => navigateTo('collections', category)}
+          />
+        )}
+
+        {currentPage === 'catalogue' && (
+          <CataloguePage
+            onNavigate={(page, category) => navigateTo(page, category ?? (page === 'collections' ? 'all' : undefined))}
+            onOpenQuote={handleOpenQuote}
           />
         )}
 

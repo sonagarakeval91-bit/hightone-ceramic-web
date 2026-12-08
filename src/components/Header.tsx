@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Desktop Navigation Links with Kajaria-Style Dropdowns & Mega-Menu */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8" aria-label="Primary Navigation">
+          <nav className="hidden md:flex items-center space-x-5 lg:space-x-7" aria-label="Primary Navigation">
             <a
               href="/"
               onMouseEnter={() => handleOpenMenu(null)}
@@ -204,6 +204,24 @@ export const Header: React.FC<HeaderProps> = ({
                 )}
               </button>
             </div>
+
+            {/* Catalogue Direct Nav Link */}
+            <a
+              href="/catalogue"
+              onMouseEnter={() => handleOpenMenu(null)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('catalogue');
+              }}
+              className={`relative text-[12.5px] uppercase tracking-[0.08em] transition-colors py-5 cursor-pointer whitespace-nowrap focus:outline-none ${
+                currentPage === 'catalogue'
+                  ? 'text-[#0B192C] font-semibold'
+                  : 'text-[#525A65] font-medium hover:text-[#0B192C]'
+              }`}
+            >
+              Catalogue
+              {currentPage === 'catalogue' && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0B192C]" />}
+            </a>
 
             {/* B2B & Dealers Dropdown Trigger */}
             <div
@@ -408,13 +426,10 @@ export const Header: React.FC<HeaderProps> = ({
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          onOpenQuote('Complete Ceramic Sanitaryware Catalog');
-                        }}
+                        onClick={() => handleNavClick('catalogue')}
                         className="w-full py-1.5 px-3 border border-[#D4D0C7] hover:border-[#0B192C] text-[#0B192C] text-[11px] font-semibold uppercase tracking-[0.08em] rounded-[2px] text-center transition-colors cursor-pointer"
                       >
-                        Request Price List
+                        Digital Catalogue &amp; PDF
                       </button>
                     </div>
                   </div>
@@ -537,6 +552,16 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             )}
           </div>
+
+          <button
+            onClick={() => handleNavClick('catalogue')}
+            className={`w-full text-left py-3 px-3.5 rounded-[2px] text-sm flex items-center justify-between transition-colors ${
+              currentPage === 'catalogue' ? 'bg-[#F6F5F2] text-[#0B192C] font-semibold' : 'text-[#525A65] font-medium'
+            }`}
+          >
+            <span>Digital Catalogue</span>
+            <ChevronRight className="w-4 h-4 text-[#A09D95]" />
+          </button>
 
           {/* Mobile B2B Accordion */}
           <div>
