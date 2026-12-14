@@ -155,7 +155,7 @@ export const DEFAULT_COLLECTIONS: SeoCollectionMeta[] = [
     coverImage:
       'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&h=630&q=80',
     order: 6,
-    seoTitle: 'Full & Half Pedestal Wash Basins | Hightone Ceramic Thangadh',
+    seoTitle: 'Wash Basin with Pedestal Sets (Full & Half) Wholesale | Hightone Ceramic',
     seoDescription:
       'Vitreous china wash basin sets with full and half pedestals, deep bowl profiles & glossy nano glaze. Ex-factory supply from Thangadh, Gujarat.',
     seoKeywords:
@@ -171,7 +171,7 @@ export const DEFAULT_COLLECTIONS: SeoCollectionMeta[] = [
     coverImage:
       'https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=1200&h=630&q=80',
     order: 7,
-    seoTitle: 'Commercial Ceramic Urinals Wholesale | Hightone Ceramic',
+    seoTitle: 'Commercial Urinals Manufacturer & Wholesale | Half Stall & Flat Back | Hightone',
     seoDescription:
       'Heavy-duty ceramic urinals with water-saving eco spreaders & deep parabolic bowls for projects and institutions. Direct from Thangadh, Gujarat.',
     seoKeywords:
@@ -673,7 +673,81 @@ function buildNavLinksHtml(allCollections: SeoCollectionMeta[]): string {
         )}</li>`
     )
     .join('');
-  return `<nav aria-label="Sanitaryware Collections"><ul><li><a href="${SITE_ORIGIN}/">Home - Hightone Ceramic</a></li><li><a href="${SITE_ORIGIN}/collections">All Sanitaryware Collections</a></li>${items}<li><a href="${SITE_ORIGIN}/blog">Blog &amp; Technical Sanitaryware Guides</a></li><li><a href="${SITE_ORIGIN}/b2b">B2B Dealership &amp; Wholesale</a></li><li><a href="${SITE_ORIGIN}/about">About Hightone Ceramic Plant</a></li></ul></nav>`;
+  return `<nav aria-label="Sanitaryware Collections"><ul><li><a href="${SITE_ORIGIN}/">Home - Hightone Ceramic</a></li><li><a href="${SITE_ORIGIN}/collections">All Sanitaryware Collections</a></li><li><a href="${SITE_ORIGIN}/catalogue">2026 Digital Flipbook &amp; PDF Catalogue</a></li>${items}<li><a href="${SITE_ORIGIN}/blog">Blog &amp; Technical Sanitaryware Guides</a></li><li><a href="${SITE_ORIGIN}/b2b">Sanitaryware Manufacturer &amp; B2B Dealership</a></li><li><a href="${SITE_ORIGIN}/about">About Hightone Ceramic Plant</a></li></ul></nav>`;
+}
+
+const BLOG_FAQ_ENTRIES: Record<string, { q: string; a: string }[]> = {
+  's-trap-vs-p-trap-one-piece-closet-guide': [
+    {
+      q: 'What does S-Trap 220mm mean in a commode or one-piece closet?',
+      a: 'An S-Trap 220mm (9-inch) closet has its drain outlet facing downward into the floor, positioned 220mm (about 9 inches) from the finished tiled wall to the center of the floor waste pipe.'
+    },
+    {
+      q: 'What is the main difference between S-Trap and P-Trap toilets?',
+      a: 'An S-Trap toilet exits vertically through the bathroom floor slab (typically 220mm or 300mm from the finished wall), while a P-Trap toilet exits horizontally through the back wall (around 180mm above finished floor level).'
+    },
+    {
+      q: 'How do I choose between S-Trap and P-Trap during installation?',
+      a: 'Match the sanitaryware trap to your existing plumbing outlet after wall and floor tiling are finished—choose S-Trap for floor outlets and P-Trap for rear wall outlets to ensure a leak-proof seal and full flushing efficiency.'
+    }
+  ],
+  'rimless-vs-siphonic-flush-toilet-comparison': [
+    {
+      q: 'What is the difference between Tornado, Siphonic, and Washdown flush systems?',
+      a: 'Tornado flushing uses dual cyclonic nozzles to rinse the bowl cleanly; Siphonic flushing creates a quiet vacuum suction pull through a narrow Q-shaped trapway; Washdown flushing relies on gravity flow from the full perimeter rim with dual 3L/6L water conservation.'
+    },
+    {
+      q: 'Which flush system is better for residential homes and hotels in India?',
+      a: 'Siphonic and Siphonic-with-Tornado toilets are ideal for hotels, apartments, and modern bathrooms requiring whisper-quiet acoustics and deep trap clearance, while Washdown models excel where simplicity and high water drop force are preferred.'
+    }
+  ],
+  'source-sanitaryware-direct-from-thangadh-manufacturers': [
+    {
+      q: 'How can wholesale dealers contact Hightone Ceramic in Thangadh directly?',
+      a: 'Hightone Ceramic manufactures at Vagadiya Road, Thangadh - 363 530 (Dist. Surendranagar, Gujarat). Dealers can submit B2B inquiries via hightoneceramic.com/b2b or contact the Sales Desk at +91 81412 00924 / +91 76003 41434.'
+    },
+    {
+      q: 'What grades and collections are supplied directly from the Thangadh factory?',
+      a: 'Hightone Ceramic supplies One-Piece Closets, Wall-Hung Toilets, Floor-Mount Closets, Table-Top Basins, Pedestal Basin Sets, Commercial Urinals, and 20"/21" Orissa Pans in Uty, S.Uty, and ROK grades via full-truckload (FTL) dispatch across India.'
+    }
+  ],
+  'vitrified-ceramic-water-absorption-quality-test-guide': [
+    {
+      q: 'What is the IS 2556 standard for vitreous sanitaryware water absorption?',
+      a: 'As per IS 2556 (Part I): 1994/2004, average water absorption must not exceed 0.5%. Hightone Ceramic sanitaryware achieves Max 0.30% water absorption for superior vitrification and stain resistance.'
+    },
+    {
+      q: 'What mechanical and glaze quality tests are performed on sanitaryware?',
+      a: 'Every production batch is verified against IS 2556 benchmarks including Crazing Test (passes up to 4 cycles at 0.34–0.37 MPa), Modulus of Rupture (Min 70–80 MPa vs 60 MPa standard), Chemical Resistance, and Staining Resistance.'
+    }
+  ],
+  'how-to-start-sanitaryware-dealership-india': [
+    {
+      q: 'How do I become an authorized Hightone Ceramic dealer in India?',
+      a: 'Retailers, distributors, and building-material showrooms can apply directly through hightoneceramic.com/b2b to receive dealer price lists, the 2026 Digital Catalogue, shade boards, and direct FTL supply support from Thangadh, Gujarat.'
+    }
+  ],
+  'table-top-vs-wall-hung-pedestal-wash-basin-guide': [
+    {
+      q: 'When should builders pick Table-Top basins vs Pedestal or Wall-Hung basins?',
+      a: 'Choose designer Table-Top art basins for vanity counters in modern homes and hotels, Wall-Hung or Half-Pedestal basins to maximize compact floor space, and Full Pedestal sets to conceal exposed plumbing cleanly.'
+    }
+  ]
+};
+
+function buildFaqJsonLd(entries: { q: string; a: string }[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entries.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
 }
 
 function renderMarkdownExcerptHtml(markdown: string): string {
@@ -789,6 +863,10 @@ export async function resolveSeoForRoute(
         allCollections
       )}</main>`;
 
+      const slugKey = normalizeSlug(matchedPost.slug);
+      const faqEntries = BLOG_FAQ_ENTRIES[slugKey];
+      const faqSchema = faqEntries && faqEntries.length > 0 ? buildFaqJsonLd(faqEntries) : null;
+
       return {
         title,
         description,
@@ -798,7 +876,7 @@ export async function resolveSeoForRoute(
         imageMime: ogAsset.mime,
         imageAlt: matchedPost.coverImageAlt || matchedPost.title,
         ogType: 'article',
-        jsonLdList: [blogPostingJsonLd],
+        jsonLdList: faqSchema ? [blogPostingJsonLd, faqSchema] : [blogPostingJsonLd],
         noscriptHtml,
         allCollections
       };
@@ -868,17 +946,78 @@ export async function resolveSeoForRoute(
     };
   }
 
-  if (cleanRoute === 'b2b') {
-    const title = 'B2B Dealership & Wholesale Supply | Hightone Ceramic Thangadh';
+  if (cleanRoute === 'catalogue') {
+    const title = 'Hightone Ceramic 2026 Digital Catalogue & PDF Download';
     const description =
-      'Partner directly with Hightone Ceramic for authorized sanitaryware distributorships, OEM manufacturing & full-truckload dispatch from Thangadh, Gujarat.';
-    const canonicalUrl = `${SITE_ORIGIN}/b2b`;
-    const ogAsset = resolveOgImageAsset('b2b');
+      'Browse our interactive 3D flipbook catalogue or download the 2026 Hightone Ceramic Sanitaryware PDF — 28 collections, 270+ verified models, flush specs & IS 2556 data.';
+    const canonicalUrl = `${SITE_ORIGIN}/catalogue`;
+    const catalogueImage = `${SITE_ORIGIN}/assets/hero-studio-cover.jpg`;
+    const catalogueFaq = buildFaqJsonLd([
+      {
+        q: 'Does the Hightone Ceramic Digital Catalogue include live dimensions and models?',
+        a: 'Yes. Both the interactive 3D flipbook and downloadable PDF catalogue update automatically from Hightone Ceramic’s master product database with all models, dimensions, trap types, Key Features, Flush Technology, Colour Range, and IS 2556 specifications.'
+      },
+      {
+        q: 'Can I download the Hightone Ceramic 2026 Sanitaryware Catalogue as a PDF?',
+        a: 'Yes. Visit hightoneceramic.com/catalogue and click Download PDF to generate and save the complete 2026 vector catalogue for offline viewing or B2B project sharing.'
+      }
+    ]);
     return {
       title,
       description,
       keywords:
-        'sanitaryware dealership India, Hightone Ceramic B2B, ceramic sanitaryware distributor, Thangadh factory direct supply, sanitaryware OEM Gujarat',
+        'Hightone Ceramic catalogue PDF, sanitaryware digital catalogue 2026, bathware flipbook, ceramic product brochure download Thangadh, architectural sanitaryware catalog India',
+      canonicalUrl,
+      image: catalogueImage,
+      imageMime: 'image/jpeg',
+      imageAlt: 'Hightone Ceramic 2026 Digital Sanitaryware Master Catalogue',
+      jsonLdList: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: canonicalUrl,
+          image: catalogueImage,
+          isPartOf: { '@type': 'WebSite', name: 'Hightone Ceramic', url: SITE_ORIGIN },
+          breadcrumb: {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+              { '@type': 'ListItem', position: 2, name: 'Digital Catalogue', item: canonicalUrl }
+            ]
+          }
+        },
+        catalogueFaq
+      ],
+      noscriptHtml: `<main><h1>Hightone Ceramic 2026 Digital Catalogue &amp; PDF Download</h1><p>${escapeHtml(
+        description
+      )}</p>${buildNavLinksHtml(allCollections)}</main>`,
+      allCollections
+    };
+  }
+
+  if (cleanRoute === 'b2b') {
+    const title = 'Sanitaryware Manufacturer in Thangadh — Wholesale Dealers & B2B | Hightone';
+    const description =
+      'Authorized sanitaryware dealership & factory-direct wholesale supply from Hightone Ceramic in Thangadh, Gujarat. Bulk FTL truckload dispatch & direct sales contact number.';
+    const canonicalUrl = `${SITE_ORIGIN}/b2b`;
+    const ogAsset = resolveOgImageAsset('b2b');
+    const b2bFaq = buildFaqJsonLd([
+      {
+        q: 'Where is Hightone Ceramic manufacturing plant located in Thangadh?',
+        a: 'Hightone Ceramic is located at Vagadiya Road, Thangadh - 363 530, District Surendranagar, Gujarat, India. Contact our Sales Desk directly at +91 81412 00924 or hightoneceramic@gmail.com.'
+      },
+      {
+        q: 'Does Hightone Ceramic supply mixed-SKU full truckloads directly to dealers in Gujarat and across India?',
+        a: 'Yes. Authorized B2B dealers and project buyers can build mixed-SKU orders across One-Piece Closets, Wall-Hung Toilets, Table-Top Basins, Pedestal Sets, Urinals, and Orissa Pans with direct factory loading from Thangadh.'
+      }
+    ]);
+    return {
+      title,
+      description,
+      keywords:
+        'sanitaryware manufacturer in Thangadh, thangadh sanitaryware manufacturers list, sanitaryware dealership Gujarat, ceramic sanitaryware distributor India, thangadh direct wholesale contact number',
       canonicalUrl,
       image: ogAsset.url,
       imageMime: ogAsset.mime,
@@ -891,7 +1030,8 @@ export async function resolveSeoForRoute(
           description,
           url: canonicalUrl,
           isPartOf: { '@type': 'WebSite', name: 'Hightone Ceramic', url: SITE_ORIGIN }
-        }
+        },
+        b2bFaq
       ],
       noscriptHtml: `<main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${buildNavLinksHtml(
         allCollections
@@ -901,16 +1041,16 @@ export async function resolveSeoForRoute(
   }
 
   if (cleanRoute === 'about') {
-    const title = 'About Hightone Ceramic | Sanitaryware Plant in Thangadh, Gujarat';
+    const title = 'About Hightone Ceramic | Thangadh Sanitaryware Plant, Specs & Contact';
     const description =
-      'Discover Hightone Ceramic manufacturing facility in Thangadh, Gujarat: 120m continuous tunnel kilns, robotic nano-glaze spraying & ISO quality testing.';
+      'Discover Hightone Ceramic factory at Vagadiya Road, Thangadh, Gujarat: 120m ~1,200°C tunnel kiln, IS 2556 quality testing (<0.30% water absorption) & direct sales contact.';
     const canonicalUrl = `${SITE_ORIGIN}/about`;
     const ogAsset = resolveOgImageAsset('about');
     return {
       title,
       description,
       keywords:
-        'Hightone Ceramic Thangadh plant, ceramic sanitaryware factory Gujarat, tunnel kiln sanitaryware manufacturing, vitreous china plant India',
+        'Hightone Ceramic Thangadh plant, ceramic sanitaryware factory Gujarat, tunnel kiln sanitaryware manufacturing, IS 2556 sanitaryware plant India',
       canonicalUrl,
       image: ogAsset.url,
       imageMime: ogAsset.mime,
@@ -937,9 +1077,9 @@ export async function resolveSeoForRoute(
   const normalizedTarget = canonicalizeCategorySlug(rawSlug);
 
   if (cleanRoute === 'collections' && (!rawSlug || normalizedTarget === 'all')) {
-    const title = 'Sanitaryware Collections Catalog | Hightone Ceramic Thangadh';
+    const title = '28+ Sanitaryware Collections & Sizes (2026 Catalog) | Hightone Ceramic';
     const description =
-      'Browse Hightone Ceramic vitrified sanitaryware collections: One Piece Closets, Wall Hung Toilets, Table Top & Pedestal Basins direct from Thangadh.';
+      'Browse 270+ vitrified sanitaryware models: One-Piece Closets, Wall-Hung Toilets, Table-Top & Pedestal Wash Basins, Urinals & Orissa Pans direct from Thangadh, Gujarat.';
     const canonicalUrl = `${SITE_ORIGIN}/collections`;
     const ogAsset = resolveOgImageAsset('collections');
     return {

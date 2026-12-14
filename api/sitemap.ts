@@ -35,11 +35,12 @@ export default async function handler(_req: any, res: any) {
     const today = new Date().toISOString().split('T')[0];
 
     const staticPages = [
-      { loc: `${SITE_ORIGIN}/`, title: 'Hightone Ceramic', lastmod: today, changefreq: 'daily', priority: '1.0', image: '' },
-      { loc: `${SITE_ORIGIN}/collections`, title: 'Sanitaryware Collections', lastmod: today, changefreq: 'weekly', priority: '0.9', image: '' },
+      { loc: `${SITE_ORIGIN}/`, title: 'Hightone Ceramic — Sanitaryware Manufacturer in Thangadh', lastmod: today, changefreq: 'daily', priority: '1.0', image: `${SITE_ORIGIN}/assets/hero-studio-cover.jpg` },
+      { loc: `${SITE_ORIGIN}/collections`, title: 'Sanitaryware Collections Catalog', lastmod: today, changefreq: 'weekly', priority: '0.9', image: '' },
+      { loc: `${SITE_ORIGIN}/catalogue`, title: 'Hightone Ceramic 2026 Digital Catalogue & PDF', lastmod: today, changefreq: 'weekly', priority: '0.9', image: `${SITE_ORIGIN}/assets/hero-studio-cover.jpg` },
       { loc: `${SITE_ORIGIN}/blog`, title: 'Sanitaryware Technical Guides & B2B Blog', lastmod: today, changefreq: 'weekly', priority: '0.9', image: resolveOgImageAsset('blog').url },
-      { loc: `${SITE_ORIGIN}/b2b`, title: 'B2B Dealership & Wholesale Supply', lastmod: today, changefreq: 'weekly', priority: '0.9', image: '' },
-      { loc: `${SITE_ORIGIN}/about`, title: 'About Hightone Ceramic Plant', lastmod: today, changefreq: 'monthly', priority: '0.8', image: '' }
+      { loc: `${SITE_ORIGIN}/b2b`, title: 'Sanitaryware Manufacturer & B2B Dealership Thangadh', lastmod: today, changefreq: 'weekly', priority: '0.9', image: '' },
+      { loc: `${SITE_ORIGIN}/about`, title: 'About Hightone Ceramic Plant Thangadh', lastmod: today, changefreq: 'monthly', priority: '0.8', image: '' }
     ];
 
     const collectionUrls = collections.map((col) => ({

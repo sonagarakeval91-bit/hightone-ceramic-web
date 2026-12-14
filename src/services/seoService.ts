@@ -221,8 +221,8 @@ export function updateDocumentSeo(options: DocumentSeoOptions): void {
     document.head.appendChild(script);
   }
 
-  const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://hightoneceramic.com');
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hightoneceramic.com';
+  const currentUrl = url || 'https://hightoneceramic.com';
+  const origin = 'https://hightoneceramic.com';
 
   const schemaData = {
     '@context': 'https://schema.org',

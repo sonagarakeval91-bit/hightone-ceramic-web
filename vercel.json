@@ -55,6 +55,22 @@
       "destination": "/api/seo-page?route=about"
     },
     {
+      "source": "/catalogue",
+      "destination": "/api/seo-page?route=catalogue"
+    },
+    {
+      "source": "/catalogue/",
+      "destination": "/api/seo-page?route=catalogue"
+    },
+    {
+      "source": "/catalog",
+      "destination": "/api/seo-page?route=catalogue"
+    },
+    {
+      "source": "/catalogues",
+      "destination": "/api/seo-page?route=catalogue"
+    },
+    {
       "source": "/blog",
       "destination": "/api/seo-page?route=blog"
     },

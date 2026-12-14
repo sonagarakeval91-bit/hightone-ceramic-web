@@ -127,7 +127,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
 
   // Dynamic SEO head & JSON-LD synchronization for /blog and /blog/:slug
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : CANONICAL_ORIGIN;
+    const origin = CANONICAL_ORIGIN;
 
     if (activePost) {
       const articleUrl = `${origin}/blog/${activePost.slug}`;

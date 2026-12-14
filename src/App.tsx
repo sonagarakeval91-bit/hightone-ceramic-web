@@ -314,42 +314,50 @@ function AppContent() {
   // Update dynamic Head tags on top-level page changes & track silent page_view
   React.useEffect(() => {
     trackEvent('page_view', `Page: ${currentPage}`, undefined, currentPage);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hightoneceramic.com';
+    const canonicalOrigin = 'https://hightoneceramic.com';
 
     if (currentPage === 'home') {
       updateDocumentSeo({
-        title: 'Hightone Ceramic - "Part of your life!"',
-        description: 'Direct ceramic sanitaryware manufacturer in Thangadh, Gujarat. High-performance ceramic, one-piece closets, wall-hung suites, and table top basins for wholesale dealers.',
-        keywords: 'Hightone Ceramic, sanitaryware manufacturer Thangadh, ceramic sanitaryware Gujarat, one piece closet manufacturer, wall hung basin wholesale, table top wash basin factory, orissa pan supplier, ceramic sanitaryware B2B India',
-        url: `${origin}/`
+        title: 'Hightone Ceramic | Sanitaryware Manufacturer in Thangadh, Gujarat',
+        description: 'IS 2556 certified ceramic sanitaryware manufacturer in Thangadh, Gujarat. Wholesale One-Piece Closets, Wall-Hung Toilets, Wash Basins, Urinals, Orissa Pans & 2026 PDF Catalogue.',
+        keywords: 'Hightone Ceramic, sanitaryware manufacturer in Thangadh, ceramic sanitaryware Gujarat, one piece closet manufacturer, wall hung toilet wholesale, table top wash basin factory, commercial urinals manufacturer, orissa pan supplier, hightone commode',
+        image: `${canonicalOrigin}/assets/hero-studio-cover.jpg`,
+        url: `${canonicalOrigin}/`
       });
     } else if (currentPage === 'b2b') {
       updateDocumentSeo({
-        title: 'B2B Dealership & Project Supply | Hightone Ceramic Thangadh',
-        description: 'Partner directly with Hightone Ceramic for authorized distributorships, OEM contract manufacturing, container export, and direct full-truckload dispatch.',
-        keywords: 'sanitaryware dealership, ceramic factory direct, b2b sanitaryware distribution, thangadh direct truckload supply, vitrified ceramic OEM',
-        url: `${origin}/b2b`
+        title: 'Sanitaryware Manufacturer in Thangadh — Wholesale Dealers & B2B | Hightone',
+        description: 'Authorized sanitaryware dealership & direct factory supply from Thangadh, Gujarat. Wholesale B2B pricing, FTL truckload dispatch & direct sales desk contact.',
+        keywords: 'sanitaryware manufacturer in Thangadh, sanitaryware dealership Gujarat, ceramic factory direct wholesale, B2B sanitaryware distributor India, Thangadh factory supply',
+        url: `${canonicalOrigin}/b2b`
       });
     } else if (currentPage === 'about') {
       updateDocumentSeo({
-        title: 'About Hightone Ceramic | State-of-the-Art Ceramic Plant in Thangadh',
-        description: 'Learn about Hightone Ceramic\'s automated manufacturing infrastructure in Thangadh, Gujarat: 120-meter tunnel kilns, nano-glaze glazing robots, and strict ISO testing.',
-        keywords: 'Hightone Ceramic plant, sanitaryware manufacturing facility, thangadh ceramic cluster, vitrified sanitaryware testing, tunnel kiln sanitaryware',
-        url: `${origin}/about`
+        title: 'About Hightone Ceramic | Thangadh Sanitaryware Plant, Specs & Contact',
+        description: 'Hightone Ceramic sanitaryware plant on Vagadiya Road, Thangadh, Gujarat: ~1,200°C tunnel kiln, IS 2556 quality testing, company profile & direct dealer contact.',
+        keywords: 'Hightone Ceramic Thangadh plant, sanitaryware manufacturing facility, thangadh ceramic cluster, vitrified sanitaryware testing, tunnel kiln sanitaryware',
+        url: `${canonicalOrigin}/about`
       });
     } else if (currentPage === 'collections') {
       const colUrl = collectionCategory && collectionCategory !== 'all'
-        ? `${origin}/collections/${collectionCategory}`
-        : `${origin}/collections`;
+        ? `${canonicalOrigin}/collections/${collectionCategory}`
+        : `${canonicalOrigin}/collections`;
       updateDocumentSeo({
+        title: !collectionCategory || collectionCategory === 'all'
+          ? '28+ Sanitaryware Collections & Sizes (2026 Catalog) | Hightone Ceramic'
+          : undefined,
+        description: !collectionCategory || collectionCategory === 'all'
+          ? 'Browse 270+ vitrified sanitaryware models: One-Piece Closets, Wall-Hung Toilets, Table-Top Basins, Pedestal Sets, Orissa Pans & Urinals direct from Thangadh.'
+          : undefined,
         url: colUrl
       });
     } else if (currentPage === 'catalogue') {
       updateDocumentSeo({
-        title: 'Digital Catalogue & PDF Download | Hightone Ceramic',
-        description: 'View our 40-page interactive 3D flipbook digital catalogue or download the complete Hightone Ceramic Sanitaryware 2026 PDF catalogue.',
-        keywords: 'Hightone Ceramic catalogue PDF, sanitaryware digital catalogue, bathware flipbook, ceramic product brochure',
-        url: `${origin}/catalogue`
+        title: 'Hightone Ceramic 2026 Digital Catalogue & PDF Download',
+        description: 'View our interactive 3D flipbook catalogue or download the complete Hightone Ceramic 2026 PDF brochure — all 28 collections, flush technologies, colour range & IS 2556 specs.',
+        keywords: 'Hightone Ceramic catalogue PDF, sanitaryware digital catalogue 2026, bathware flipbook, ceramic product brochure download Thangadh',
+        image: `${canonicalOrigin}/assets/hero-studio-cover.jpg`,
+        url: `${canonicalOrigin}/catalogue`
       });
     }
   }, [currentPage, collectionCategory]);

@@ -380,15 +380,15 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   }, [effectiveCategoryId, selectedMeta?.title]);
 
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hightoneceramic.com';
+    const origin = 'https://hightoneceramic.com';
 
     if (effectiveCategoryId === 'all' || !selectedMeta) {
       updateDocumentSeo({
-        title: 'Ceramic Sanitaryware Collections | Hightone Ceramic Thangadh Wholesale',
+        title: '28+ Sanitaryware Collections & Sizes (2026 Catalog) | Hightone Ceramic',
         description:
-          'Explore complete vitrified sanitaryware collections: One Piece Closets, Wall Hung Toilets, Table Top & Pedestal Basins direct from Thangadh manufacturer.',
+          'Browse 270+ vitrified sanitaryware models: One-Piece Closets, Wall-Hung Toilets, Table-Top & Pedestal Wash Basins, Urinals & Orissa Pans direct from Thangadh, Gujarat.',
         keywords:
-          'sanitaryware collections, ceramic manufacturer thangadh, wholesale toilets india, vitrified sanitaryware gujarat',
+          'sanitaryware collections, ceramic manufacturer thangadh, wholesale toilets india, vitrified sanitaryware gujarat, hightone ceramic catalog',
         url: `${origin}/collections`,
         categoryName: 'Sanitaryware Collections'
       });
